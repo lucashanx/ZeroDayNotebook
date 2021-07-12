@@ -1,0 +1,17 @@
+# MacOS cruft
+.DS_Store
+
+# Python caches + virtual envs
+venv/
+*.pyc
+__pycache__/
+
+# Editor helpers
+.idea/
+.vscode/
+
+# Environmental secrets
+.env
+
+# Misc
+dist/
