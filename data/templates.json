@@ -1,0 +1,22 @@
+[
+  {
+    "lens": "web2",
+    "prompt": "Trace an auth flow that drags old cookies from another service and rewrite it into a reusable script.",
+    "focus": "automation"
+  },
+  {
+    "lens": "web3",
+    "prompt": "Sketch a token gating service that uses off-chain proofs for on-chain verification.",
+    "focus": "bot"
+  },
+  {
+    "lens": "web2",
+    "prompt": "Inspect a data export job and document where monitoring fails on holiday traffic.",
+    "focus": "analytics"
+  },
+  {
+    "lens": "web3",
+    "prompt": "Draft a flow for handling gasless relay attempts when smart wallet fallback is needed.",
+    "focus": "security"
+  }
+]
