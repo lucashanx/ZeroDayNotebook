@@ -1,10 +1,13 @@
 """Simple CLI harness for ZeroDayNotebook."""
 
 import argparse
-from typing import Iterable
+from pathlib import Path
 
 from src.inspiration import balanced_seed
 from src.notebook import Notebook, Note
+from src.templates import pick_template
+
+DEFAULT_STORAGE = Path("state/zeroday-notebook.json")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -30,10 +33,13 @@ def print_note(note: Note) -> None:
     print(f"Body: {note.body}")
 
 
-def run_action(action: str) -> None:
-    notebook = Notebook()
+def run_action(action: str, debug: bool) -> None:
+    notebook = Notebook.load(DEFAULT_STORAGE)
     if action == "seed":
         seed = balanced_seed()
+        template = pick_template()
+        if template:
+            seed["body"] = f"{seed['body']}\nPrompt: {template['prompt']}"
         note = Note(
             title=seed["title"],
             body=seed["body"],
@@ -41,8 +47,12 @@ def run_action(action: str) -> None:
             stack=seed["stack"],
         )
         notebook.add(note)
+        notebook.save()
         print("Seeded a new note: ")
         print_note(note)
+        if debug:
+            print()
+            print(note.as_dict())
     elif action == "summary":
         print("Notebook stack summary:")
         summary = notebook.summary()
@@ -56,7 +66,7 @@ def run_action(action: str) -> None:
 
 def main() -> None:
     args = build_parser().parse_args()
-    run_action(args.action)
+    run_action(args.action, args.debug)
 
 
 if __name__ == "__main__":
